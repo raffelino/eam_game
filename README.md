@@ -1,6 +1,6 @@
 # Kartograf – EAM spielend lernen
 
-Mobile-first-Lernspiel für Enterprise Architecture Management. 7 Module (Grundlagen, Capabilities, Application Landscape, Business Objects & Daten, Lebenszyklus & TIME, TOGAF & ADM, ArchiMate), je 3 Lektionen und ein Praxisfall bei der fiktiven Westlicht Versicherung AG, insgesamt 168 Aufgaben.
+Mobile-first-Lernspiel für Enterprise Architecture Management. 10 Module (Grundlagen, Capabilities, Application Landscape, Business Objects & Daten, Lebenszyklus & TIME, TOGAF & ADM, ArchiMate, Architektur-Governance, Roadmap & Transformation, Integration & Cloud), je 3 Lektionen und ein Praxisfall bei der fiktiven Westlicht Versicherung AG, insgesamt 240 Aufgaben, dazu ein durchsuchbares Glossar. Live: https://raffelino.github.io/eam_game/
 
 ```bash
 npm install
@@ -30,5 +30,4 @@ Aufgabe in `src/content/mX-*.ts` hinzufügen, `npm test` ausführen. Der Inhalts
 
 - **Geräte-Sync / Login**: erst bei echtem Bedarf, dann zuerst JSON-Export/Import (ADR 0001).
 - **Spaced Repetition über Tage**: sinnvoll, sobald es deutlich mehr Inhalte gibt.
-- **Glossar-Ansicht in der App**: kommt, wenn Nutzer:innen Begriffe nachschlagen wollen.
 - **PWA/Offline**: Service Worker hinzufügen, wenn die App im Zug ohne Netz laufen soll.

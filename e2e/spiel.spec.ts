@@ -152,3 +152,12 @@ test('Browser-Zurück und Adresszeile funktionieren', async ({ page }) => {
   await page.goto(`/#/modul/${modules[2].id}`);
   await expect(page.getByRole('heading', { level: 1 })).toHaveText(modules[2].title);
 });
+
+test('Begriffe nachschlagen und durchsuchen', async ({ page }) => {
+  await page.getByRole('link', { name: 'Begriffe nachschlagen' }).click();
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Begriffe');
+  await page.getByLabel('Begriffe durchsuchen').fill('golden');
+  await expect(page.locator('.glossary dt')).toHaveText(['Golden Source']);
+  await page.getByRole('link', { name: /Business Objects & Daten/ }).click();
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Business Objects & Daten');
+});

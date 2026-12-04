@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'preact/hooks';
 import { modules } from './content';
 import { currentTask, isFinished, isRetry, sessionResult, startSession, submit, type Session, type SessionResult } from './engine';
 import { currentStreak, emptyProgress, isPassed, isUnlocked, loadProgress, rankFor, recordResult, saveProgress, today, type Progress } from './progress';
+import { glossary, searchGlossary } from './glossary';
 import { initialAnswer, isComplete, TaskView } from './TaskView';
 import type { Answer, Module, Unit } from './types';
 
@@ -60,6 +61,7 @@ export function App() {
   if (found && !locked) return <Player key={found.unit.id} module={found.module} unit={found.unit} onFinish={finish} />;
   if (found) return <ModuleScreen module={found.module} progress={progress} />;
   if (module) return <ModuleScreen module={module} progress={progress} />;
+  if (kind === 'begriffe') return <Glossary />;
   return <Home progress={progress} />;
 }
 
@@ -102,8 +104,13 @@ function Home({ progress }: { progress: Progress }) {
           ◈ Kartograf
         </p>
         <h1 tabIndex={-1}>Enterprise Architecture lernen</h1>
-        <p class="lead">Sieben Etappen von den Grundlagen bis ArchiMate. Kurze Lektionen, dazu ein Praxisfall bei der Westlicht Versicherung AG.</p>
+        <p class="lead">
+          {modules.length} Etappen von den Grundlagen bis zur Cloud. Kurze Lektionen, dazu ein Praxisfall bei der Westlicht Versicherung AG.
+        </p>
         <Stats progress={progress} />
+        <a href="#/begriffe" class="btn">
+          Begriffe nachschlagen
+        </a>
       </header>
       <ol class="route">
         {modules.map((m, i) => {
@@ -174,6 +181,40 @@ function ModuleScreen({ module, progress }: { module: Module; progress: Progress
           );
         })}
       </ul>
+    </main>
+  );
+}
+
+function Glossary() {
+  const [query, setQuery] = useState('');
+  const hits = searchGlossary(glossary, query);
+  const title = (id: string) => modules.find((m) => m.id === id)?.title;
+  return (
+    <main class="page">
+      <a href="#/" class="back">
+        ← Übersicht
+      </a>
+      <h1 tabIndex={-1}>Begriffe</h1>
+      <label class="search">
+        <span class="sr-only">Begriffe durchsuchen</span>
+        <input type="search" placeholder="Suchen, z. B. Capability" value={query} onInput={(e) => setQuery(e.currentTarget.value)} />
+      </label>
+      <p class="small" aria-live="polite">
+        {hits.length} {hits.length === 1 ? 'Begriff' : 'Begriffe'}
+      </p>
+      <dl class="glossary">
+        {hits.map((e) => (
+          <div key={e.term} class="card">
+            <dt>{e.term}</dt>
+            <dd>
+              {e.definition}{' '}
+              <a href={`#/modul/${e.module}`} class="small">
+                → {title(e.module)}
+              </a>
+            </dd>
+          </div>
+        ))}
+      </dl>
     </main>
   );
 }
