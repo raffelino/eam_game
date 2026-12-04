@@ -329,8 +329,8 @@ export const m8: Module = {
         items: [
           { id: 'a', text: 'Projekt reicht Antrag mit Begründung und geprüften Alternativen ein' },
           { id: 'b', text: 'EA-Team bewertet Risiken und Folgekosten' },
-          { id: 'c', text: 'Architecture Board entscheidet und hält die Entscheidung als ADR fest' },
-          { id: 'd', text: 'Bei Genehmigung: Ablaufdatum und Rückführungsplan festlegen' },
+          { id: 'c', text: 'Architecture Board entscheidet mit Ablaufdatum und Rückführungsplan und hält dies als ADR fest' },
+          { id: 'd', text: 'Projekt setzt die Ausnahme um und arbeitet den Rückführungsplan ab' },
           { id: 'e', text: 'Zum Ablaufdatum erneut prüfen' },
         ],
         explanation:
@@ -378,11 +378,11 @@ export const m8: Module = {
           { id: 'i1', text: 'Anzahl der Systeme mit eigenen Partnerdaten', category: 'wirk' },
           { id: 'i2', text: 'Anzahl der geschriebenen Architekturdokumente', category: 'akt' },
           { id: 'i3', text: 'Anteil abgelaufener, nicht zurückgeführter Ausnahmen', category: 'wirk' },
-          { id: 'i4', text: 'Durchlaufzeit von Antrag bis Board-Entscheidung', category: 'wirk' },
+          { id: 'i4', text: 'Anteil neuer Vorhaben, die ohne Ausnahme auf Katalog-Technologien laufen', category: 'wirk' },
           { id: 'i5', text: 'Anzahl der Board-Sitzungen', category: 'akt' },
         ],
         explanation:
-          'Wirkungskennzahlen zeigen, ob Redundanzen sinken, Ausnahmen zurückgeführt werden und Governance schnell ist. Dokumente und Sitzungen zu zählen sagt nichts darüber, ob die Landschaft besser wird.',
+          'Wirkungskennzahlen zeigen, ob Redundanzen sinken, Ausnahmen zurückgeführt werden und Standards greifen. Dokumente und Sitzungen zu zählen sagt nichts darüber, ob die Landschaft besser wird.',
       },
     ],
   },

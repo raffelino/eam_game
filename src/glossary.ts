@@ -68,9 +68,9 @@ const entries: GlossaryEntry[] = [
   { term: 'Architektur-Governance', definition: 'Regeln, Rollen und Verfahren, mit denen Architekturentscheidungen gesteuert und überprüft werden: Leitplanken statt Kontrolle.', module: 'm8' },
   { term: 'Architecture Board', definition: 'Gremium, das über Architekturfragen von übergreifender Bedeutung entscheidet und Ausnahmen genehmigt.', module: 'm8' },
   { term: 'Architektur-Review', definition: 'Prüfung eines Vorhabens gegen Prinzipien, Standards und Zielbild, idealerweise früh im Projekt.', module: 'm8' },
-  { term: 'Ausnahmegenehmigung', definition: 'Befristete, dokumentierte Erlaubnis, von einem Standard abzuweichen (Waiver), mit Ablaufdatum.', module: 'm8' },
+  { term: 'Ausnahmegenehmigung', definition: 'Befristete, dokumentierte Erlaubnis, von einem Standard abzuweichen (in TOGAF: Dispensation, auch Waiver), mit Ablaufdatum und Rückführungsplan.', module: 'm8' },
   { term: 'Architecture Decision Record (ADR)', definition: 'Kurzes Dokument zu einer Architekturentscheidung mit Kontext, Entscheidung und Konsequenzen.', module: 'm8' },
-  { term: 'Technologiekatalog', definition: 'Liste freigegebener Technologien mit Status, z. B. Standard, auslaufend, nicht erlaubt.', module: 'm8' },
+  { term: 'Technologiekatalog', definition: 'Liste freigegebener Technologien mit Status, z. B. Standard, in Erprobung, auslaufend.', module: 'm8' },
   { term: 'Referenzarchitektur', definition: 'Wiederverwendbare Musterlösung für eine wiederkehrende Aufgabe, z. B. ein Webportal mit Backend.', module: 'm8' },
   { term: 'Paved Road', definition: 'Bequemer, vorbereiteter Standardweg (Vorlagen, Plattform), der die Einhaltung der Vorgaben einfach macht.', module: 'm8' },
   { term: 'Fitness Function', definition: 'Automatisierte Prüfung, ob eine Architektureigenschaft eingehalten wird, z. B. in der Build-Pipeline.', module: 'm8' },
@@ -90,7 +90,7 @@ const entries: GlossaryEntry[] = [
   { term: 'IaaS / PaaS / SaaS', definition: 'Cloud-Servicemodelle: Infrastruktur, Plattform oder fertige Software als Dienst, mit steigendem Anteil des Anbieters.', module: 'm10' },
   { term: 'Shared Responsibility', definition: 'Aufteilung der Verantwortung für Sicherheit und Betrieb zwischen Cloud-Anbieter und Kunde je nach Servicemodell.', module: 'm10' },
   { term: 'Vendor Lock-in', definition: 'Abhängigkeit von einem Anbieter, die einen Wechsel teuer oder schwierig macht.', module: 'm10' },
-  { term: 'DORA', definition: 'EU-Verordnung zur digitalen operationalen Resilienz im Finanzsektor, gilt seit Januar 2025, u. a. für IKT-Drittdienstleister.', module: 'm10' },
+  { term: 'DORA', definition: 'EU-Verordnung zur digitalen operationalen Resilienz im Finanzsektor, gilt seit Januar 2025. Sie verpflichtet Finanzunternehmen u. a. zum Risikomanagement ihrer IKT-Drittdienstleister; kritische Anbieter unterliegen einer EU-Aufsicht.', module: 'm10' },
   { term: 'FinOps', definition: 'Zusammenarbeit von Finanzen, Technik und Fachbereich, um Cloud-Kosten transparent zu machen und zu steuern.', module: 'm10' },
 ];
 

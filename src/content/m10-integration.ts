@@ -299,12 +299,12 @@ export const m10: Module = {
     kind: 'case',
     title: 'Echtzeit statt Nachtlauf',
     briefing:
-      'Adressänderungen aus PARTNER-H erreichen Mein Westlicht und das Schadenportal bisher nur per nächtlichem Batch, und den Schadenstatus sehen Kund:innen in Mein Westlicht erst am nächsten Tag. Für das Ziel „Schadenmeldung in 24 h reguliert“ ist das zu langsam. Dr. Jana Brinkmann bittet dich, die Integration neu zu denken und dabei die Cloud-Fragen gleich mitzuklären.',
+      'Adressänderungen aus PARTNER-H erreichen DocOut und das Schadenportal bisher nur per nächtlichem Batch, und den Schadenstatus sehen Kund:innen in Mein Westlicht erst am nächsten Tag. Für das Ziel „Schadenmeldung in 24 h reguliert“ ist das zu langsam. Dr. Jana Brinkmann bittet dich, die Integration neu zu denken und dabei die Cloud-Fragen gleich mitzuklären.',
     tasks: [
       {
         id: 'm10-fall-a1',
         type: 'single',
-        prompt: 'Adressänderungen aus PARTNER-H sollen Mein Westlicht, Schadenportal, PartnerHub und CRM-Cloud zeitnah erreichen. Welches Muster passt?',
+        prompt: 'Adressänderungen aus PARTNER-H sollen DocOut, Schadenportal, PartnerHub und CRM-Cloud zeitnah erreichen. Welches Muster passt?',
         options: [
           { id: 'a', text: 'Event „AdresseGeändert“ auf einem Topic veröffentlichen, Interessierte abonnieren.' },
           { id: 'b', text: 'Alle Systeme lesen direkt in der Datenbank von PARTNER-H.' },
@@ -385,7 +385,7 @@ export const m10: Module = {
           { id: 'a', text: 'Fachliche Events und ihre Owner festlegen, z. B. „AdresseGeändert“' },
           { id: 'b', text: 'Event-Plattform bereitstellen und Topics anlegen' },
           { id: 'c', text: 'Änderungen in PARTNER-H per Change Data Capture als Events veröffentlichen' },
-          { id: 'd', text: 'Mein Westlicht und Schadenportal abonnieren, Batch läuft parallel weiter' },
+          { id: 'd', text: 'DocOut und Schadenportal abonnieren, Batch läuft parallel weiter' },
           { id: 'e', text: 'Ergebnisse abgleichen, dann den nächtlichen Batch abschalten' },
         ],
         explanation:

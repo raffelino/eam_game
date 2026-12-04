@@ -316,14 +316,14 @@ export const m9: Module = {
         type: 'order',
         prompt: 'Bring die Schritte zur Abschaltung von PARTNER-H in die richtige Reihenfolge.',
         items: [
-          { id: 'a', text: 'Partnerdaten bereinigen und Dubletten zwischen PARTNER-H und PartnerHub auflösen' },
-          { id: 'b', text: 'PartnerHub als Golden Source für alle Partnerdaten festlegen' },
+          { id: 'b', text: 'PartnerHub als künftige Golden Source und Data Owner festlegen' },
+          { id: 'a', text: 'Partnerdaten bereinigen, Dubletten auflösen und nach PartnerHub migrieren' },
           { id: 'c', text: 'Alle Anwendungen, die Partnerdaten aus PARTNER-H lesen, auf PartnerHub umstellen' },
           { id: 'd', text: 'PARTNER-H nur noch lesend betreiben und Daten revisionssicher archivieren' },
           { id: 'e', text: 'PARTNER-H abschalten und Verträge beenden' },
         ],
         explanation:
-          'Ohne bereinigte Daten erbt die neue Golden Source alle Altlasten. Abgeschaltet wird erst, wenn kein Konsument mehr auf PARTNER-H zugreift und die Daten archiviert sind.',
+          'Erst entscheiden, wohin die Daten gehören, dann bereinigt dorthin migrieren, sonst erbt die neue Golden Source alle Altlasten. Abgeschaltet wird erst, wenn kein Konsument mehr auf PARTNER-H zugreift und die Daten archiviert sind.',
       },
       {
         id: 'm9-fall-a3',
