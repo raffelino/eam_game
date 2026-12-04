@@ -161,3 +161,27 @@ test('Begriffe nachschlagen und durchsuchen', async ({ page }) => {
   await page.getByRole('link', { name: /Business Objects & Daten/ }).click();
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Business Objects & Daten');
 });
+
+test('Spielstand per Code in einen anderen Browser übertragen', async ({ page, browser }) => {
+  await page.evaluate(() =>
+    localStorage.setItem('kartograf.progress', JSON.stringify({ version: 1, xp: 420, units: { 'm1-l1': { stars: 3 } }, streak: 2, lastDay: null })),
+  );
+  await page.reload();
+  await page.getByText('Spielstand sichern oder übertragen').click();
+  const code = await page.getByLabel('Dein Spielstand-Code').inputValue();
+
+  const other = await browser.newPage({ viewport: page.viewportSize() });
+  await other.goto(page.url());
+  await other.getByText('Spielstand sichern oder übertragen').click();
+  await other.getByLabel('Code einfügen').fill('Unsinn');
+  await other.getByRole('button', { name: 'Spielstand laden' }).click();
+  await expect(other.getByRole('status')).toContainText('ungültig');
+
+  await other.getByLabel('Code einfügen').fill(code);
+  await other.getByRole('button', { name: 'Spielstand laden' }).click();
+  await expect(other.getByRole('status')).toContainText('420 XP');
+  await expect(other.locator('.stats')).toContainText('420');
+  await other.reload();
+  await expect(other.locator('.stats')).toContainText('420');
+  await other.close();
+});

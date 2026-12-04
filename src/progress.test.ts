@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { currentStreak, emptyProgress, isUnlocked, loadProgress, rankFor, recordResult, saveProgress } from './progress';
+import { currentStreak, emptyProgress, exportCode, importCode, isUnlocked, loadProgress, rankFor, recordResult, saveProgress } from './progress';
 import type { Module, Unit } from './types';
 
 const res = (stars: number, xp = 30) => ({ correctFirstTry: 0, total: 0, stars, xp });
@@ -84,5 +84,24 @@ describe('Speichern und Laden', () => {
     expect(loadProgress(s)).toEqual(emptyProgress());
     s.setItem('kartograf.progress', JSON.stringify({ ...emptyProgress(), units: null }));
     expect(loadProgress(s)).toEqual(emptyProgress());
+  });
+});
+
+describe('Spielstand-Code', () => {
+  it('Export und Import ergeben denselben Fortschritt', () => {
+    const p = recordResult(emptyProgress(), 'm1-l1', res(2, 50), '2026-12-01');
+    expect(importCode(exportCode(p))).toEqual(p);
+  });
+
+  it('verträgt Leerzeichen und Zeilenumbrüche beim Einfügen', () => {
+    const p = recordResult(emptyProgress(), 'm1-l1', res(2, 50), '2026-12-01');
+    const code = exportCode(p);
+    expect(importCode(`  ${code.slice(0, 10)}\n${code.slice(10)} `)).toEqual(p);
+  });
+
+  it('lehnt kaputten oder fremden Code ab', () => {
+    expect(importCode('')).toBeNull();
+    expect(importCode('kein code!')).toBeNull();
+    expect(importCode(btoa('{"version":2}'))).toBeNull();
   });
 });
