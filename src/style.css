@@ -252,3 +252,12 @@ select {
 @media (prefers-reduced-motion: reduce) {
   * { transition: none !important; animation: none !important; }
 }
+.savegame { margin-top: 24px; display: block; }
+.savegame summary { cursor: pointer; font-weight: 700; display: flex; align-items: center; }
+.savegame label { display: grid; gap: 6px; margin: 12px 0 8px; font-weight: 600; }
+.savegame textarea {
+  font: 0.8rem ui-monospace, monospace; padding: 8px; width: 100%; box-sizing: border-box; word-break: break-all;
+  border: 2px solid var(--line); border-radius: var(--radius); background: var(--paper); color: var(--ink);
+}
+.savegame textarea:focus-visible { border-color: var(--focus); outline: none; }
+.savegame [role=status]:empty { display: none; }

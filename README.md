@@ -28,6 +28,6 @@ Aufgabe in `src/content/mX-*.ts` hinzufügen, `npm test` ausführen. Der Inhalts
 
 ## Bewusst weggelassen (v1)
 
-- **Geräte-Sync / Login**: erst bei echtem Bedarf, dann zuerst JSON-Export/Import (ADR 0001).
+- **Automatischer Geräte-Sync / Login**: GitHub Pages ist rein statisch. Spielstände lassen sich per Code übertragen (Startseite → „Spielstand sichern oder übertragen“). Ein echter Sync braucht ein Backend (ADR 0001).
 - **Spaced Repetition über Tage**: sinnvoll, sobald es deutlich mehr Inhalte gibt.
 - **PWA/Offline**: Service Worker hinzufügen, wenn die App im Zug ohne Netz laufen soll.

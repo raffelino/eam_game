@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'preact/hooks';
 import { modules } from './content';
 import { currentTask, isFinished, isRetry, sessionResult, startSession, submit, type Session, type SessionResult } from './engine';
-import { currentStreak, emptyProgress, isPassed, isUnlocked, loadProgress, rankFor, recordResult, saveProgress, today, type Progress } from './progress';
+import { currentStreak, emptyProgress, exportCode, importCode, isPassed, isUnlocked, loadProgress, rankFor, recordResult, saveProgress, today, type Progress } from './progress';
 import { glossary, searchGlossary } from './glossary';
 import { initialAnswer, isComplete, TaskView } from './TaskView';
 import type { Answer, Module, Unit } from './types';
@@ -32,8 +32,7 @@ export function App() {
       return emptyProgress(); // Speicher gesperrt (z. B. strenge Datenschutzeinstellungen)
     }
   });
-  const finish = (unitId: string, r: SessionResult) => {
-    const next = recordResult(progress, unitId, r, today());
+  const commit = (next: Progress) => {
     try {
       saveProgress(localStorage, next);
     } catch {
@@ -41,6 +40,7 @@ export function App() {
     }
     setProgress(next);
   };
+  const finish = (unitId: string, r: SessionResult) => commit(recordResult(progress, unitId, r, today()));
 
   // Bei jedem Seitenwechsel nach oben und Fokus auf die Hauptüberschrift (Screenreader, Tastatur).
   useEffect(() => {
@@ -62,7 +62,7 @@ export function App() {
   if (found) return <ModuleScreen module={found.module} progress={progress} />;
   if (module) return <ModuleScreen module={module} progress={progress} />;
   if (kind === 'begriffe') return <Glossary />;
-  return <Home progress={progress} />;
+  return <Home progress={progress} onImport={commit} />;
 }
 
 const Stars = ({ n, label = true }: { n: number; label?: boolean }) => (
@@ -96,7 +96,7 @@ function Stats({ progress }: { progress: Progress }) {
   );
 }
 
-function Home({ progress }: { progress: Progress }) {
+function Home({ progress, onImport }: { progress: Progress; onImport: (p: Progress) => void }) {
   return (
     <main class="page">
       <header class="hero">
@@ -134,8 +134,52 @@ function Home({ progress }: { progress: Progress }) {
           );
         })}
       </ol>
+      <SaveGame progress={progress} onImport={onImport} />
       <footer class="foot">Fortschritt wird nur lokal in diesem Browser gespeichert.</footer>
     </main>
+  );
+}
+
+function SaveGame({ progress, onImport }: { progress: Progress; onImport: (p: Progress) => void }) {
+  const [input, setInput] = useState('');
+  const [status, setStatus] = useState('');
+  const code = exportCode(progress);
+  const copy = async () => {
+    try {
+      await navigator.clipboard.writeText(code);
+      setStatus('Code kopiert.');
+    } catch {
+      setStatus('Kopieren nicht möglich – bitte den Code markieren und von Hand kopieren.');
+    }
+  };
+  const load = () => {
+    const p = importCode(input);
+    if (!p) return setStatus('Der Code ist ungültig. Bitte vollständig einfügen.');
+    onImport(p);
+    setInput('');
+    setStatus(`Spielstand geladen: ${p.xp} XP.`);
+  };
+  return (
+    <details class="card savegame">
+      <summary>Spielstand sichern oder übertragen</summary>
+      <p>Kopiere den Code und füge ihn auf einem anderen Gerät oder in einem anderen Browser wieder ein.</p>
+      <label>
+        Dein Spielstand-Code
+        <textarea readOnly rows={3} value={code} onFocus={(e) => e.currentTarget.select()} />
+      </label>
+      <button type="button" class="btn" onClick={copy}>
+        Code kopieren
+      </button>
+      <label>
+        Code einfügen
+        <textarea rows={3} value={input} onInput={(e) => setInput(e.currentTarget.value)} />
+      </label>
+      <button type="button" class="btn" onClick={load} disabled={!input.trim()}>
+        Spielstand laden
+      </button>
+      <p role="status" aria-live="polite">{status}</p>
+      <p class="hint">Achtung: Laden ersetzt den Fortschritt in diesem Browser.</p>
+    </details>
   );
 }
 

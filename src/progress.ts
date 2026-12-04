@@ -52,15 +52,29 @@ export const rankFor = (xp: number): string => RANKS.find(([min]) => xp >= min)!
 
 type Storage = { getItem(k: string): string | null; setItem(k: string, v: string): void };
 
-export function loadProgress(s: Pick<Storage, 'getItem'>): Progress {
+/** Prüft Daten unbekannter Herkunft (Speicher, eingefügter Code). */
+function parseProgress(json: string | null): Progress | null {
   try {
-    const p = JSON.parse(s.getItem(KEY) ?? 'null');
+    const p = JSON.parse(json ?? 'null');
     const ok =
       p?.version === 1 && typeof p.xp === 'number' && typeof p.streak === 'number' &&
       p.units !== null && typeof p.units === 'object' && (p.lastDay === null || typeof p.lastDay === 'string');
-    return ok ? p : emptyProgress();
+    return ok ? p : null;
   } catch {
-    return emptyProgress();
+    return null;
+  }
+}
+
+export const loadProgress = (s: Pick<Storage, 'getItem'>): Progress => parseProgress(s.getItem(KEY)) ?? emptyProgress();
+
+/** Spielstand als kopierbarer Code, um ihn auf ein anderes Gerät oder in einen anderen Browser mitzunehmen. */
+export const exportCode = (p: Progress): string => btoa(JSON.stringify(p));
+
+export function importCode(code: string): Progress | null {
+  try {
+    return parseProgress(atob(code.replace(/\s/g, '')));
+  } catch {
+    return null;
   }
 }
 
