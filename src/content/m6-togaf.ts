@@ -331,7 +331,7 @@ export const m6: Module = {
           { id: 'F', text: 'Phase F' },
         ],
         items: [
-          { id: 'i1', text: 'Capabilities „Bestandsführung“ und „Partnerverwaltung“ beschreiben', category: 'B' },
+          { id: 'i1', text: 'Capabilities „Bestandsführung“ und „Partnermanagement“ beschreiben', category: 'B' },
           { id: 'i2', text: 'KOPS-Funktionen auf Zielanwendungen verteilen', category: 'C' },
           { id: 'i3', text: 'Datenhoheit für Partnerdaten festlegen', category: 'C' },
           { id: 'i4', text: 'Zielplattform für den Betrieb ohne Host festlegen', category: 'D' },

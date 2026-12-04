@@ -91,9 +91,8 @@ test('falsche Antwort: Feedback mit Erklärung, Aufgabe kommt als Wiederholung z
   const lesson = modules[0].lessons[0];
   await open(page, `/#/einheit/${lesson.id}`);
   const first = lesson.tasks[0];
-  // Absichtlich falsch: bei Einfachauswahl eine falsche Option, sonst die Startantwort/erste Wahl.
-  if (first.type !== 'single') test.skip(true, 'erste Aufgabe ist keine Einfachauswahl');
-  else await page.getByRole('radio', { name: first.options.find((o) => o.id !== first.correct)!.text, exact: true }).check();
+  expect(first.type, 'Test setzt eine Einfachauswahl als erste Aufgabe voraus').toBe('single');
+  if (first.type === 'single') await page.getByRole('radio', { name: first.options.find((o) => o.id !== first.correct)!.text, exact: true }).check();
   await page.getByRole('button', { name: 'Prüfen' }).click();
   await expect(page.getByText('✗ Leider falsch')).toBeVisible();
   await expect(page.getByText(first.explanation)).toBeVisible();
@@ -127,20 +126,22 @@ test('Praxisfall zeigt zuerst das Briefing', async ({ page }) => {
 });
 
 test('alle Aufgabentypen sind ohne horizontales Scrollen bedienbar', async ({ page }) => {
-  // Alles freischalten und je Aufgabentyp die erste passende Aufgabe ansehen
-  const units = Object.fromEntries(modules.flatMap((m) => [...m.lessons, m.case]).map((u) => [u.id, { stars: 1 }]));
-  await seed(page, units);
-  const seen = new Set<string>();
-  for (const m of modules)
-    for (const u of m.lessons) {
-      const t = u.tasks[0];
-      if (seen.has(t.type)) continue;
-      seen.add(t.type);
-      await open(page, `/#/einheit/${u.id}`);
-      await expect(page.locator('h1.prompt')).toHaveText(t.prompt);
-      const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
-      expect(overflow, `Typ ${t.type} in ${u.id}`).toBeLessThanOrEqual(0);
+  const units = modules.flatMap((m) => m.lessons);
+  await seed(page, Object.fromEntries(units.map((u) => [u.id, { stars: 1 }])));
+  for (const type of ['single', 'multi', 'match', 'order', 'sort'] as const) {
+    // erste Lektion mit diesem Typ; vorherige Aufgaben richtig beantworten, um hinzukommen
+    const unit = units.find((u) => u.tasks.some((t) => t.type === type))!;
+    const index = unit.tasks.findIndex((t) => t.type === type);
+    await open(page, `/#/einheit/${unit.id}`);
+    for (const t of unit.tasks.slice(0, index)) {
+      await answerCorrectly(page, t);
+      await page.getByRole('button', { name: 'Prüfen' }).click();
+      await page.getByRole('button', { name: 'Weiter' }).click();
     }
+    await expect(page.locator('h1.prompt')).toHaveText(unit.tasks[index].prompt);
+    const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
+    expect(overflow, `Typ ${type} in ${unit.id}`).toBeLessThanOrEqual(0);
+  }
 });
 
 test('Browser-Zurück und Adresszeile funktionieren', async ({ page }) => {

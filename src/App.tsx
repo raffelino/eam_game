@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'preact/hooks';
 import { modules } from './content';
 import { currentTask, isFinished, isRetry, sessionResult, startSession, submit, type Session, type SessionResult } from './engine';
-import { currentStreak, isPassed, isUnlocked, loadProgress, rankFor, recordResult, saveProgress, today, type Progress } from './progress';
+import { currentStreak, emptyProgress, isPassed, isUnlocked, loadProgress, rankFor, recordResult, saveProgress, today, type Progress } from './progress';
 import { initialAnswer, isComplete, TaskView } from './TaskView';
 import type { Answer, Module, Unit } from './types';
 
@@ -16,16 +16,28 @@ function useHash() {
   return hash;
 }
 
-const findUnit = (id: string): [Module, Unit] | undefined => {
-  for (const m of modules) for (const u of [...m.lessons, m.case]) if (u.id === id) return [m, u];
+const unitsOf = (m: Module) => [...m.lessons, m.case];
+
+const findUnit = (id: string): { module: Module; unit: Unit } | undefined => {
+  for (const module of modules) for (const unit of unitsOf(module)) if (unit.id === id) return { module, unit };
 };
 
 export function App() {
   const hash = useHash();
-  const [progress, setProgress] = useState<Progress>(() => loadProgress(localStorage));
+  const [progress, setProgress] = useState<Progress>(() => {
+    try {
+      return loadProgress(localStorage);
+    } catch {
+      return emptyProgress(); // Speicher gesperrt (z. B. strenge Datenschutzeinstellungen)
+    }
+  });
   const finish = (unitId: string, r: SessionResult) => {
     const next = recordResult(progress, unitId, r, today());
-    saveProgress(localStorage, next);
+    try {
+      saveProgress(localStorage, next);
+    } catch {
+      // ponytail: Speicher voll/gesperrt → Fortschritt gilt nur für diese Sitzung
+    }
     setProgress(next);
   };
 
@@ -39,20 +51,20 @@ export function App() {
   const module = kind === 'modul' ? modules.find((m) => m.id === id) : undefined;
   const found = kind === 'einheit' ? findUnit(id) : undefined;
 
-  if (found && isUnlocked(progress, found[0], found[1].id)) {
-    return <Player key={found[1].id} module={found[0]} unit={found[1]} onFinish={finish} />;
-  }
-  if (found) {
-    // Gesperrte Einheit per Direktlink: stattdessen das Modul zeigen.
-    history.replaceState(null, '', `#/modul/${found[0].id}`);
-    return <ModuleScreen module={found[0]} progress={progress} />;
-  }
+  const locked = found && !isUnlocked(progress, found.module, found.unit.id);
+  // Gesperrte Einheit per Direktlink: URL aufs Modul korrigieren.
+  useEffect(() => {
+    if (locked) history.replaceState(null, '', `#/modul/${found.module.id}`);
+  }, [locked]);
+
+  if (found && !locked) return <Player key={found.unit.id} module={found.module} unit={found.unit} onFinish={finish} />;
+  if (found) return <ModuleScreen module={found.module} progress={progress} />;
   if (module) return <ModuleScreen module={module} progress={progress} />;
   return <Home progress={progress} />;
 }
 
 const Stars = ({ n, label = true }: { n: number; label?: boolean }) => (
-  <span class="stars" aria-label={label ? `${n} von 3 Sternen` : undefined} aria-hidden={!label}>
+  <span class="stars" role="img" aria-label={label ? `${n} von 3 Sternen` : undefined} aria-hidden={!label}>
     {[0, 1, 2].map((i) => (
       <span key={i} class={i < n ? 'star on' : 'star'}>
         ★
@@ -60,6 +72,8 @@ const Stars = ({ n, label = true }: { n: number; label?: boolean }) => (
     ))}
   </span>
 );
+
+const streakText = (n: number) => `${n} ${n === 1 ? 'Tag' : 'Tage'}`;
 
 function Stats({ progress }: { progress: Progress }) {
   return (
@@ -74,15 +88,11 @@ function Stats({ progress }: { progress: Progress }) {
       </div>
       <div>
         <dt>Serie</dt>
-        <dd>
-          {currentStreak(progress, today())} {currentStreak(progress, today()) === 1 ? 'Tag' : 'Tage'}
-        </dd>
+        <dd>{streakText(currentStreak(progress, today()))}</dd>
       </div>
     </dl>
   );
 }
-
-const unitsOf = (m: Module) => [...m.lessons, m.case];
 
 function Home({ progress }: { progress: Progress }) {
   return (
@@ -176,12 +186,11 @@ function Player({ module, unit, onFinish }: { module: Module; unit: Unit; onFini
   const [answer, setAnswer] = useState<Answer | null>(() => initialAnswer(unit.tasks[0]));
   const [correct, setCorrect] = useState(false);
   const [shown, setShown] = useState(session); // Sitzung zum Zeitpunkt der angezeigten Aufgabe
-  const feedbackRef = useRef<HTMLDivElement>(null);
   const nextRef = useRef<HTMLButtonElement>(null);
 
   const task = currentTask(shown)!;
-  const answered = unit.tasks.length + shown.queue.filter((q) => q.retry).length - shown.queue.length;
   const totalSteps = unit.tasks.length + shown.queue.filter((q) => q.retry).length;
+  const answered = totalSteps - shown.queue.length;
 
   useEffect(() => {
     if (phase === 'feedback') nextRef.current?.focus();
@@ -269,7 +278,7 @@ function Player({ module, unit, onFinish }: { module: Module; unit: Unit; onFini
       </h1>
       <TaskView key={`${task.id}-${shown.queue.length}`} task={task} answer={answer} onChange={setAnswer} revealed={phase === 'feedback'} />
 
-      <div class={`dock ${phase === 'feedback' ? (correct ? 'good' : 'wrong') : ''}`} ref={feedbackRef}>
+      <div class={`dock ${phase === 'feedback' ? (correct ? 'good' : 'wrong') : ''}`}>
         <div aria-live="polite">
           {phase === 'feedback' && (
             <div class="feedback">

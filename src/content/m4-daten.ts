@@ -232,7 +232,7 @@ export const m4: Module = {
         {
           id: 'm4-l3-a3',
           type: 'order',
-          prompt: 'Bringe den Lebenszyklus eines Kundendatensatzes in die richtige Reihenfolge.',
+          prompt: 'Bringe diese Ereignisse im Leben eines Kundendatensatzes in die zeitliche Reihenfolge.',
           items: [
             { id: 'a', text: 'Create: Kundin wird beim Abschluss angelegt' },
             { id: 'b', text: 'Read: Der Vertrag liest ihre Daten für die Police' },
@@ -240,7 +240,7 @@ export const m4: Module = {
             { id: 'd', text: 'Delete: Nach Ablauf der Aufbewahrungsfrist wird gelöscht' },
           ],
           explanation:
-            'CRUD folgt dem Lebenszyklus der Daten. Gerade das „D“ wird oft vergessen, ist aber für die DSGVO entscheidend: Daten ohne Zweck und ohne Aufbewahrungspflicht müssen weg.',
+            'Create steht immer am Anfang, Delete am Ende; gelesen wird zwischendurch ständig. Gerade das „D“ wird oft vergessen, ist aber für die DSGVO entscheidend: Daten ohne Zweck und ohne Aufbewahrungspflicht müssen weg.',
         },
         {
           id: 'm4-l3-a4',

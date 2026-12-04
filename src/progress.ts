@@ -55,7 +55,10 @@ type Storage = { getItem(k: string): string | null; setItem(k: string, v: string
 export function loadProgress(s: Pick<Storage, 'getItem'>): Progress {
   try {
     const p = JSON.parse(s.getItem(KEY) ?? 'null');
-    return p?.version === 1 && typeof p.xp === 'number' && typeof p.units === 'object' ? p : emptyProgress();
+    const ok =
+      p?.version === 1 && typeof p.xp === 'number' && typeof p.streak === 'number' &&
+      p.units !== null && typeof p.units === 'object' && (p.lastDay === null || typeof p.lastDay === 'string');
+    return ok ? p : emptyProgress();
   } catch {
     return emptyProgress();
   }

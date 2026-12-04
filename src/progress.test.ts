@@ -82,5 +82,7 @@ describe('Speichern und Laden', () => {
     expect(loadProgress(s)).toEqual(emptyProgress());
     s.setItem('kartograf.progress', JSON.stringify({ version: 99 }));
     expect(loadProgress(s)).toEqual(emptyProgress());
+    s.setItem('kartograf.progress', JSON.stringify({ ...emptyProgress(), units: null }));
+    expect(loadProgress(s)).toEqual(emptyProgress());
   });
 });

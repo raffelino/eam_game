@@ -119,7 +119,7 @@ export const m1: Module = {
           items: [
             { id: 'i1', text: 'Geschäftsprozess „Schaden regulieren“', category: 'bus' },
             { id: 'i2', text: 'Organisationseinheit Vertrieb', category: 'bus' },
-            { id: 'i3', text: 'Business Object „Vertrag“', category: 'dat' },
+            { id: 'i3', text: 'Datenmodell „Vertrag mit Deckungen“', category: 'dat' },
             { id: 'i4', text: 'CRM-Anwendung', category: 'app' },
             { id: 'i5', text: 'Schnittstelle zwischen CRM und Bestandssystem', category: 'app' },
             { id: 'i6', text: 'Kubernetes-Cluster', category: 'tec' },
@@ -152,7 +152,7 @@ export const m1: Module = {
           ],
           correct: 'a',
           explanation:
-            'Die Datenarchitektur beschreibt Informationsobjekte, ihre Beziehungen und die Datenhoheit. Welche Anwendung die Daten speichert, ist dann eine Frage der Applikationsebene.',
+            'Die Datenarchitektur beschreibt Informationsobjekte, ihre Beziehungen und die Datenhoheit. Welche Anwendung die Daten speichert, ist dann eine Frage der Applikationsebene. Achtung: In ArchiMate (Modul 7) gehört das Business Object zur Business-Schicht, ein Data Object realisiert es.',
         },
         {
           id: 'm1-l2-a4',

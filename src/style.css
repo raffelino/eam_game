@@ -148,7 +148,7 @@ progress::-moz-progress-bar { background: var(--accent); }
 .retry { color: var(--gold); font-weight: 700; margin: 8px 0 0; }
 .briefing { border-left: 6px solid var(--gold); }
 .briefing-mini { margin-top: 10px; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 8px 14px; }
-.briefing-mini summary { cursor: pointer; font-weight: 600; min-height: 32px; display: flex; align-items: center; }
+.briefing-mini summary { cursor: pointer; font-weight: 600; min-height: 44px; display: flex; align-items: center; }
 .briefing-mini p { margin: 4px 0 8px; color: var(--muted); }
 
 fieldset { border: none; margin: 0; padding: 0; min-width: 0; }

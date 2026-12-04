@@ -17,7 +17,7 @@ export function initialAnswer(task: Task): Answer | null {
   if (task.type === 'order') {
     const ids = task.items.map((i) => i.id);
     let s = shuffle(ids);
-    while (s.join() === ids.join()) s = shuffle(ids);
+    while (ids.length > 1 && s.join() === ids.join()) s = shuffle(ids);
     return s;
   }
   return null;
@@ -41,7 +41,7 @@ interface Props {
 }
 
 const Mark = ({ ok }: { ok: boolean }) => (
-  <span class={ok ? 'mark ok' : 'mark bad'} aria-label={ok ? 'richtig' : 'falsch'}>
+  <span class={ok ? 'mark ok' : 'mark bad'} role="img" aria-label={ok ? 'richtig' : 'falsch'}>
     {ok ? '✓' : '✗'}
   </span>
 );
@@ -128,6 +128,7 @@ export function TaskView({ task, answer, onChange, revealed }: Props) {
                       onChange={() => onChange({ ...a, [item.id]: c.id })}
                     />
                     {c.text}
+                    {revealed && item.category === c.id && <Mark ok />}
                   </label>
                 ))}
               </div>

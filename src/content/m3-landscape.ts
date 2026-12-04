@@ -307,7 +307,7 @@ export const m3: Module = {
         type: 'single',
         prompt: 'PARTNER-H und PartnerHub verwalten beide Partnerdaten. Wie hältst du das auf der Landkarte fest?',
         options: [
-          { id: 'a', text: 'Als Redundanz bei der Capability Partnerverwaltung, Kandidat für Konsolidierung' },
+          { id: 'a', text: 'Als Redundanz bei der Capability Partnermanagement, Kandidat für Konsolidierung' },
           { id: 'b', text: 'Als Schatten-IT, weil PartnerHub nicht auf dem Host läuft' },
           { id: 'c', text: 'Als gewollte Ausfallsicherheit, kein Handlungsbedarf' },
           { id: 'd', text: 'Als Lücke, weil keine der beiden Anwendungen alle Kanäle abdeckt' },
