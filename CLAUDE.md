@@ -17,5 +17,5 @@ Mobile first, muss aber auch im Desktop-Browser gut funktionieren.
 
 ## Arbeitsweise
 - Durchgehend die mattpocock-Skills verwenden: `grilling` und `domain-modeling` für das Konzept (GLOSSARY.md, ADRs), `codebase-design`, `tdd` für Tests und Implementierung, `code-review` und `pr` für Reviews und PRs.
-- Für GitHub den vorhandenen `gh`-Zugang verwenden (Account `raffelino`). Neues Repo `raffelino/eam_game` als **privates** Repo anlegen.
+- Für GitHub den vorhandenen `gh`-Zugang verwenden (Account `raffelino`). Repo `raffelino/eam_game` ist **öffentlich** (nötig für GitHub Pages auf dem Free-Plan). Deploy: https://raffelino.github.io/eam_game/ – automatisch bei jedem Push auf `main`.
 - Commits und PRs auf Deutsch.
