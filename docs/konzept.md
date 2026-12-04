@@ -38,7 +38,7 @@ Nach dem Durchspielen kann man …
 
 - **XP**: 10 pro richtig beim ersten Versuch, 5 pro richtig in der Wiederholung.
 - **Sterne** pro Lektion oder Fall (Anteil beim ersten Versuch richtig): ≥ 50 % → 1 Stern (bestanden), ≥ 75 % → 2, 100 % → 3. Der beste Wert bleibt erhalten.
-- **Tagesserie (Streak)**: aufeinanderfolgende Kalendertage mit mindestens einer abgeschlossenen Lektion.
+- **Tagesserie (Streak)**: aufeinanderfolgende Kalendertage mit mindestens einer abgeschlossenen Einheit (Lektion oder Fall, auch ohne Stern; Üben zählt).
 - **Ränge** nach Gesamt-XP: Praktikant:in → Junior Architect → Architect → Senior Architect → Chief Architect.
 - Kein Leaderboard, kein Login. Fortschritt lebt lokal im Browser (siehe ADR 0001).
 
