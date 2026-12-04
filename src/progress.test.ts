@@ -56,7 +56,7 @@ describe('isUnlocked', () => {
 
 describe('rankFor', () => {
   it('ordnet XP-Stände den Rängen zu', () => {
-    expect([0, 149, 150, 500, 1000, 1500, 9999].map(rankFor)).toEqual([
+    expect([0, 149, 150, 500, 1200, 2000, 9999].map(rankFor)).toEqual([
       'Praktikant:in', 'Praktikant:in', 'Junior Architect', 'Architect', 'Senior Architect', 'Chief Architect', 'Chief Architect',
     ]);
   });

@@ -42,8 +42,8 @@ export function isUnlocked(p: Progress, m: Module, unitId: string): boolean {
 }
 
 const RANKS: [number, string][] = [
-  [1500, 'Chief Architect'],
-  [1000, 'Senior Architect'],
+  [2000, 'Chief Architect'],
+  [1200, 'Senior Architect'],
   [500, 'Architect'],
   [150, 'Junior Architect'],
   [0, 'Praktikant:in'],

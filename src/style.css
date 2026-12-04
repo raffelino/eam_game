@@ -137,6 +137,17 @@ a.card:hover { border-color: var(--accent); }
 .star.on { color: var(--gold); }
 .result .stars { font-size: 2.6rem; display: block; margin: 8px 0; }
 
+/* Glossar */
+.search input {
+  width: 100%; min-height: 48px; font: inherit; color: var(--ink);
+  background: var(--card); border: 2px solid var(--line); border-radius: 12px; padding: 10px 14px;
+}
+.search input:focus-visible { border-color: var(--focus); }
+.glossary { display: grid; gap: 10px; margin: 0; }
+.glossary dt { font-weight: 700; }
+.glossary dd { margin: 4px 0 0; }
+.hero .btn { margin-bottom: 20px; }
+
 /* Spieler */
 .player { padding-bottom: 260px; }
 .player-top { display: flex; align-items: center; gap: 12px; }

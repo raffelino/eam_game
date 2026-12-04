@@ -42,7 +42,7 @@ Nach dem Durchspielen kann man …
 - **Ränge** nach Gesamt-XP: Praktikant:in → Junior Architect → Architect → Senior Architect → Chief Architect.
 - Kein Leaderboard, kein Login. Fortschritt lebt lokal im Browser (siehe ADR 0001).
 
-## 4. Inhalte (v1)
+## 4. Inhalte
 
 | # | Modul | Schwerpunkte |
 |---|-------|--------------|
@@ -53,8 +53,13 @@ Nach dem Durchspielen kann man …
 | 5 | Lebenszyklus & TIME | Lebenszyklusphasen, TIME (Tolerate, Invest, Migrate, Eliminate), Technologie-Radar |
 | 6 | TOGAF & ADM | ADM-Phasen, Requirements Management, Architecture Repository, Building Blocks |
 | 7 | ArchiMate | Layer, Aspekte (aktive Struktur, Verhalten, passive Struktur), Kernelemente und Beziehungen |
+| 8 | Architektur-Governance | Prinzipien, Standards, Architecture Board, Reviews, Ausnahmen, ADRs, agile Governance |
+| 9 | Roadmap & Transformation | Gap-Analyse, Übergangsarchitekturen, Abhängigkeiten, Migrationsmuster, Business Case, Priorisierung |
+| 10 | Integration & Cloud | Integrationsmuster, APIs, Kopplung, Event-driven, Cloud-Servicemodelle, Lock-in, Regulatorik |
 
 Sprache: Deutsch. Englische Fachbegriffe bleiben im Original, wenn sie in der Praxis so verwendet werden.
+
+Dazu gibt es ein **Glossar** mit Suche: kuratierte Begriffe, jeweils mit Verweis auf das Modul.
 
 ## 5. Aufgabentypen
 
